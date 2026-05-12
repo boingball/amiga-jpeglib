@@ -51,18 +51,3 @@ Current adapter features:
 - Save-to-file entry point (`JPEG_Save`)
 
 This is not yet an Amiga Exec resident library (no `OpenLibrary()` vector table yet), but it provides a clean API boundary so the next step can wrap these functions in an actual `jpeg.library` implementation.
-
-## Amiga shared-library skeleton (`jpeg.library`)
-
-The repository now includes initial AmigaOS library skeleton sources:
-- `src/jpeg_libinit.c` (`LibInit`, `LibOpen`, `LibClose`, `LibExpunge`, resident tag)
-- `src/jpeg_vectors.c` (library vector table)
-- `src/jpeg_library_api.c` + `src/jpeg_library.h` (exported API wrappers backed by `jpeg_library_iface`)
-
-Example (cross-compile) object build:
-
-```bash
-m68k-amigaos-gcc -c src/JPEGLib.c src/jpeg_library_iface.c src/jpeg_library_api.c src/jpeg_libinit.c src/jpeg_vectors.c -Isrc
-```
-
-You can then link these objects into a `jpeg.library` binary with your AmigaOS linker script/toolchain conventions.
