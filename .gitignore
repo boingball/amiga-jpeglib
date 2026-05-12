@@ -1,0 +1,15 @@
+*.o
+*.a
+*.bak
+*.tmp
+*.lha
+*.zip
+*.jpg
+*.jpeg
+*.ppm
+*.iff
+*.ilbm
+*.exe
+.vscode/
+build/
+dist/

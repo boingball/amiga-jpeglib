@@ -1,0 +1,2 @@
+m68k-amigaos-gcc -c JPEGLib.c -o JPEGLib.o
+m68k-amigaos-gcc -o JPEG-encode-v2 JPEG-encode-v2.c JPEGLib.o -lm
